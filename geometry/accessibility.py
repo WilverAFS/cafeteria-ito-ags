@@ -28,7 +28,7 @@ def _paint(mask: np.ndarray, area: Rectangle, value: bool) -> None:
 
 def build_walkable_mask(
     layout: CafeteriaLayout,
-    tables: list[Table] = [],
+    tables: list[Table] | None = None,
     furniture: FurnitureEvaluation | None = None,
     queue: QueueLayout | None = None,
 ) -> np.ndarray:
@@ -36,7 +36,7 @@ def build_walkable_mask(
     mask = np.ones((layout.bounds.height, layout.bounds.width), dtype=bool)
     for obstacle in layout.obstacles:
         _paint(mask, obstacle.area, False)
-    for table in tables:
+    for table in tables or []:
         if table.active:
             _paint(mask, table.area, False)
     if furniture is not None:
@@ -71,10 +71,7 @@ def _neighbors(point: tuple[int, int], shape: tuple[int, int]):
             yield nx, ny
 
 
-def reachable_points(
-    navigable: np.ndarray,
-    starts: set[tuple[int, int]],
-) -> set[tuple[int, int]]:
+def reachable_points(navigable: np.ndarray, starts: set[tuple[int, int]]) -> set[tuple[int, int]]:
     queue = deque(point for point in starts if navigable[point[1], point[0]])
     visited = set(queue)
     while queue:
@@ -95,9 +92,7 @@ def _points_in_area(area: Rectangle, mask: np.ndarray) -> set[tuple[int, int]]:
     }
 
 
-def main_aisle_seed_points(
-    layout: CafeteriaLayout, navigable: np.ndarray
-) -> set[tuple[int, int]]:
+def main_aisle_seed_points(layout: CafeteriaLayout, navigable: np.ndarray) -> set[tuple[int, int]]:
     points: set[tuple[int, int]] = set()
     for aisle in layout.main_aisles:
         points.update(_points_in_area(aisle.area, navigable))
@@ -116,10 +111,7 @@ def chair_access_area(chair: Chair) -> Rectangle:
     return Rectangle(area.right, area.y, 1, area.height)
 
 
-def main_aisle_continuous(
-    layout: CafeteriaLayout,
-    walkable: np.ndarray,
-) -> bool:
+def main_aisle_continuous(layout: CafeteriaLayout, walkable: np.ndarray) -> bool:
     """Comprueba que las puertas exteriores estén unidas por el pasillo libre."""
     primary = np.zeros_like(walkable, dtype=bool)
     for aisle in layout.main_aisles:
@@ -145,17 +137,13 @@ def evaluate_accessibility(
     """Valida acceso de 70 cm desde cada silla hasta el pasillo principal."""
     result = AccessibilityEvaluation()
     walkable = build_walkable_mask(layout, tables, furniture, queue_layout)
-    width = cm_to_cells(SECONDARY_AISLE_WIDTH_CM)
-    navigable = clearance_mask(walkable, width)
-    starts = main_aisle_seed_points(layout, navigable)
-    reached = reachable_points(navigable, starts)
+    navigable = clearance_mask(walkable, cm_to_cells(SECONDARY_AISLE_WIDTH_CM))
+    reached = reachable_points(navigable, main_aisle_seed_points(layout, navigable))
     result.main_aisle_connected = main_aisle_continuous(layout, walkable)
     if not result.main_aisle_connected:
         result.violations.append("El pasillo principal está interrumpido")
-
     for chair in furniture.usable_chairs:
-        access = chair_access_area(chair)
-        candidates = _points_in_area(access, navigable)
+        candidates = _points_in_area(chair_access_area(chair), navigable)
         if candidates & reached:
             result.accessible_chairs.append(chair)
         else:
