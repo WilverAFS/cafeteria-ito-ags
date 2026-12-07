@@ -43,17 +43,17 @@ def test_square_queue_is_rejected() -> None:
     assert not queue.is_path()
 
 
-def test_valid_queue_reaches_counter_and_main_aisle_without_invading_it() -> None:
+def test_valid_queue_reaches_service_window_and_main_aisle_without_invading_it() -> None:
     layout = simple_layout()
-    counter = Rectangle(30, 70, 20, 10)
-    assert validate_queue(valid_queue(), layout, counter) == []
+    service_window = Rectangle(30, 70, 20, 10)
+    assert validate_queue(valid_queue(), layout, service_window) == []
 
 
-def test_queue_not_reaching_counter_reports_violation() -> None:
+def test_queue_not_reaching_service_window_reports_violation() -> None:
     layout = simple_layout()
-    counter = Rectangle(70, 80, 10, 10)
+    service_window = Rectangle(70, 80, 10, 10)
     queue = QueueLayout(tuple(Rectangle(x, 40, 10, 10) for x in (0, 10, 20, 30)))
-    violations = validate_queue(queue, layout, counter)
+    violations = validate_queue(queue, layout, service_window)
     assert any("mostrador" in item for item in violations)
 
 
@@ -64,19 +64,19 @@ def test_queue_collision_is_rejected() -> None:
         (),
         (AisleSegment("principal", Rectangle(0, 20, 90, 20)),),
     )
-    counter = Rectangle(30, 70, 20, 10)
-    assert any("región" in item for item in validate_queue(valid_queue(), layout, counter))
+    service_window = Rectangle(30, 70, 20, 10)
+    assert any("región" in item for item in validate_queue(valid_queue(), layout, service_window))
 
 
-def test_queue_invading_counter_is_rejected() -> None:
+def test_queue_invading_service_window_is_rejected() -> None:
     layout = simple_layout()
-    counter = Rectangle(30, 70, 20, 10)
+    service_window = Rectangle(30, 70, 20, 10)
     queue = QueueLayout(tuple(Rectangle(30, y, 10, 10) for y in (40, 50, 60, 70)))
-    assert validate_queue(queue, layout, counter) == ["La fila invade el mostrador"]
+    assert validate_queue(queue, layout, service_window) == ["La fila invade la ventana del mostrador"]
 
 
 def test_queue_invading_main_aisle_is_rejected() -> None:
     layout = simple_layout()
-    counter = Rectangle(30, 60, 20, 10)
+    service_window = Rectangle(30, 60, 20, 10)
     queue = QueueLayout(tuple(Rectangle(30, y, 10, 10) for y in (20, 30, 40, 50)))
-    assert any("región" in item for item in validate_queue(queue, layout, counter))
+    assert any("región" in item for item in validate_queue(queue, layout, service_window))

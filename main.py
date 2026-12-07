@@ -9,12 +9,12 @@ from geometry.queue_generator import generate_valid_queues
 from visualization.plot_solution import plot_solution
 
 
-def _counter(layout):
-    return next(obstacle.area for obstacle in layout.obstacles if obstacle.kind == "counter")
+def _service_window(layout):
+    return next(obstacle.area for obstacle in layout.obstacles if obstacle.kind == "service_window")
 
 
 def _queue(layout, index):
-    queues = generate_valid_queues(layout, _counter(layout))
+    queues = generate_valid_queues(layout, _service_window(layout))
     if not queues:
         raise RuntimeError("No se encontró una configuración válida para la fila")
     if index < 0 or index >= len(queues):

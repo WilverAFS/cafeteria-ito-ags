@@ -15,8 +15,8 @@ def test_vectorized_clearance_smoke_performance():
     for _ in range(50): clearance_mask(mask,7)
     assert time.perf_counter()-start < 2.0
 
-def test_queue_generation_is_counter_anchored():
-    counter=Rectangle(35,81,15,6)
-    layout=CafeteriaLayout(Rectangle(0,0,90,100),(Obstacle("mostrador","counter",counter),),(),())
-    start=time.perf_counter(); generate_valid_queues(layout,counter)
+def test_queue_generation_is_window_anchored():
+    service_window=Rectangle(35,81,15,6)
+    layout=CafeteriaLayout(Rectangle(0,0,90,100),(Obstacle("ventana_mostrador","service_window",service_window),),(),())
+    start=time.perf_counter(); generate_valid_queues(layout,service_window)
     assert time.perf_counter()-start < 2.0

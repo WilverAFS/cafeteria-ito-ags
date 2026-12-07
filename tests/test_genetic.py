@@ -25,6 +25,17 @@ def test_same_seed_is_reproducible():
     first=run_genetic_algorithm(simple_layout(),seed=7,population_size=6,max_generations=2,stagnation_limit=2)
     second=run_genetic_algorithm(simple_layout(),seed=7,population_size=6,max_generations=2,stagnation_limit=2)
     assert first.best.signature()==second.best.signature() and first.history==second.history
+def test_repeated_evaluation_reuses_cache():
+    from genetic.fitness import evaluate_individual
+    from genetic.repair import repair
+    layout=simple_layout(); rng=random.Random(4)
+    candidate=individual(0,3)
+    first=evaluate_individual(candidate,layout)
+    assert candidate._evaluation is not None and candidate._evaluation[0]==candidate.signature()
+    assert evaluate_individual(candidate,layout)==first
+    repaired=repair(candidate,layout,rng)
+    assert repaired._evaluation is not None and repaired._evaluation[0]==repaired.signature()
+    assert evaluate_individual(repaired,layout)==repaired.fitness
 def test_stops_by_max_generations():
     result=run_genetic_algorithm(simple_layout(),seed=5,population_size=6,max_generations=1,stagnation_limit=5)
     assert result.generations==1 and result.stop_reason=="max_generations"

@@ -28,6 +28,7 @@ def repair(individual, layout, rng, queue_layout=None):
                 # furniture; si aun falla, se elimina mobiliario progresivamente.
                 bad.update(i for i, table in enumerate(individual.tables) if table.active)
         if not bad:
+            individual._evaluation = (individual.signature(), furniture, accessibility)
             return individual
 
         changed = False
