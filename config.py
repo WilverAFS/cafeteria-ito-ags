@@ -51,7 +51,7 @@ FIXED_OBSTACLES = (
     RectConfig("cocina", "kitchen", 0, 840, 760, 160),
     RectConfig("banos", "bathroom", 750, 800, 150, 200),
     RectConfig("platos_sucios", "dirty_dishes", 830, 745, 70, 40),
-    RectConfig("mostrador", "counter", 378, 810, 144, 60),
+    RectConfig("mostrador", "counter", 378, 770, 144, 60),
     RectConfig("entrega", "delivery", 629, 820, 72, 40),
     *(RectConfig(f"pilar_{i+1}", "pillar", x, y, 30, 30)
       for i, (x, y) in enumerate(((120,190),(120,400),(312,190),(312,400),
@@ -61,10 +61,10 @@ DOORS = (
     RectConfig("puerta_exterior_izquierda", "external_diners", 0, 530, 10, 80),
     RectConfig("puerta_exterior_derecha", "external_diners", 890, 530, 10, 80),
     RectConfig("puerta_exterior_superior", "external_diners", 390, 0, 110, 10),
-    RectConfig("puerta_cocina", "internal_staff", 260, 830, 60, 10),
+    RectConfig("puerta_cocina", "internal_staff", 60, 830, 60, 10),
     RectConfig("puerta_bano", "internal_diners", 740, 800, 10, 60),
 )
 MAIN_AISLE_SEGMENTS = (
     RectConfig("pasillo_principal_horizontal", "primary_aisle", 0, 470, 900, 200),
-    RectConfig("pasillo_principal_vertical", "primary_aisle", 350, 0, 200, 820),
+    RectConfig("pasillo_principal_vertical", "primary_aisle", 350, 0, 200, 670),
 )
