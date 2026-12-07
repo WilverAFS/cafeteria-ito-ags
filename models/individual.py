@@ -1,9 +1,7 @@
-"""Representación inicial de un individuo del AGS."""
-
+"""Representación de un individuo del AGS."""
 from dataclasses import dataclass, field
-
+from copy import deepcopy
 from models.table import Table
-
 
 @dataclass
 class Individual:
@@ -18,6 +16,10 @@ class Individual:
 
     @property
     def fitness(self) -> tuple[int, int]:
-        if not self.valid:
-            return (-1, 0)
-        return (self.usable_chairs, -self.active_tables)
+        return (self.usable_chairs, -self.active_tables) if self.valid else (-1, -self.active_tables)
+
+    def clone(self) -> "Individual":
+        return deepcopy(self)
+
+    def signature(self) -> tuple[tuple[int, int, bool], ...]:
+        return tuple((table.x, table.y, table.active) for table in self.tables)
