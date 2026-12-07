@@ -7,7 +7,7 @@ Programa en Python para optimizar la distribución de mesas y sillas en la cafet
 ### Etapa 1
 
 - Configuración centralizada y cuadrícula de 10 cm.
-- Plano aproximado de 100 x 90 celdas.
+- Plano aproximado de 90 x 100 celdas (90 de ancho por 100 de largo).
 - Obstáculos, puertas, áreas de seguridad y pasillo principal fijo.
 - Visualización preliminar del plano.
 
