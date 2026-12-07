@@ -42,18 +42,12 @@ def _layout_from_unit_points(points: Iterable[tuple[int, int]]) -> QueueLayout:
     return QueueLayout(tuple(Rectangle(x, y, 1, 1) for x, y in points))
 
 
-def place_shape(
-    shape: tuple[tuple[int, int], ...],
-    origin_x: int,
-    origin_y: int,
-) -> QueueLayout:
+def place_shape(shape: tuple[tuple[int, int], ...], origin_x: int, origin_y: int) -> QueueLayout:
     side = cm_to_cells(QUEUE_BLOCK_SIDE_CM)
-    return QueueLayout(
-        tuple(
-            Rectangle(origin_x + x * side, origin_y + y * side, side, side)
-            for x, y in shape
-        )
-    )
+    return QueueLayout(tuple(
+        Rectangle(origin_x + x * side, origin_y + y * side, side, side)
+        for x, y in shape
+    ))
 
 
 def endpoint_touches_counter(queue: QueueLayout, counter: Rectangle) -> bool:
@@ -83,6 +77,7 @@ def validate_queue(
     forbidden = (
         *(obstacle.area for obstacle in layout.obstacles if obstacle.area != counter),
         *(door.clearance_area for door in layout.doors),
+        *(aisle.area for aisle in layout.main_aisles),
         *extra_forbidden,
     )
     if any(intersects_any(block, forbidden) for block in queue.blocks):
@@ -110,9 +105,7 @@ def generate_valid_queues(
             for x in range(0, layout.bounds.width - shape_width + 1):
                 queue = place_shape(shape, x, y)
                 key = tuple(sorted(queue.blocks, key=lambda item: (item.x, item.y)))
-                if key not in seen and not validate_queue(
-                    queue, layout, counter, extra_forbidden
-                ):
+                if key not in seen and not validate_queue(queue, layout, counter, extra_forbidden):
                     seen.add(key)
                     valid.append(queue)
     return valid
