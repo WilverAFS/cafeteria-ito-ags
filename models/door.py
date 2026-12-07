@@ -1,4 +1,4 @@
-"""Modelo inicial de puerta y área de seguridad."""
+"""Modelo de puerta y de su área interior de seguridad."""
 
 from dataclasses import dataclass
 

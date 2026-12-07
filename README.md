@@ -1,21 +1,62 @@
 # Optimización de la cafetería del ITO mediante AGS
 
-Proyecto en Python para optimizar la distribución de mesas y sillas en la cafetería del Instituto Tecnológico de Oaxaca mediante un Algoritmo Genético Simple personalizado.
+Programa en Python para optimizar la distribución de mesas y sillas en la cafetería del Instituto Tecnológico de Oaxaca mediante un Algoritmo Genético Simple personalizado.
 
-## Objetivo
+## Estado del desarrollo
 
-Maximizar el número de sillas utilizables respetando obstáculos, puertas, áreas de seguridad, fila de comensales y rutas de circulación. En caso de empate, se prefiere la solución que utilice menos mesas.
+La **Etapa 1** implementa:
 
-## Modelo inicial
+- Configuración centralizada en centímetros.
+- Conversión conservadora a una cuadrícula de 10 cm.
+- Cafetería aproximada de 10 x 9 m, representada por 100 x 90 celdas.
+- Cocina, baños, platos sucios, mostrador, entrega y ocho pilares.
+- Puertas exteriores e interiores con áreas de seguridad.
+- Pasillo principal fijo entre las puertas exteriores y ramal hacia la fila.
+- Validación de límites y continuidad de segmentos del pasillo.
+- Visualización preliminar del plano sin mesas.
+- Pruebas automatizadas con pytest.
 
-- Cafetería aproximada: 10 x 9 m.
-- Cuadrícula: 10 x 10 cm.
-- Mesas cuadradas configurables, inicialmente de 90 cm por lado.
-- Hasta cuatro sillas por mesa, una por cada lado libre.
-- Pasillo principal fijo de 2 m, de puerta a puerta y conectado con la fila.
-- Pasillos secundarios de 70 cm.
-- Dimensiones y coordenadas configurables.
+Las coordenadas son aproximadas y pueden modificarse en `config.py` cuando se obtengan mediciones reales.
 
-## Estado
+## Instalación
 
-Estructura inicial del proyecto. La primera etapa implementará configuración, geometría, obstáculos, mesas, sillas y validación de colisiones antes del ciclo genético completo.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+En Windows PowerShell, la activación del entorno es:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+## Ejecutar pruebas
+
+```bash
+pytest
+```
+
+## Generar el plano preliminar
+
+```bash
+python main.py --output outputs/plano_etapa_1.png
+```
+
+Para abrir también una ventana de Matplotlib:
+
+```bash
+python main.py --show
+```
+
+## Estructura relevante
+
+- `config.py`: dimensiones y coordenadas aproximadas.
+- `geometry/layout.py`: construcción y validación del plano.
+- `geometry/grid.py`: matriz de regiones identificables.
+- `models/`: rectángulos, obstáculos, puertas y pasillos.
+- `visualization/plot_layout.py`: plano preliminar.
+- `tests/`: pruebas de la Etapa 1.
+
+Consulta `EspecificacionesProyectoAGS.md` para las especificaciones completas.
