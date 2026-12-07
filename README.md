@@ -24,6 +24,16 @@ Mesas cuadradas, agrupaciones por lados completos, sillas automáticas, rectáng
 - Detección de interrupciones del pasillo principal entre puertas exteriores.
 - Infracciones explícitas para sillas sin acceso secundario.
 
+### Etapa 4
+
+- Individuo con cromosoma fijo de 100 genes `(x, y, activa)`.
+- Población inicial guiada con distinta cantidad de mesas activas.
+- Aptitud jerárquica `(sillas utilizables, -mesas activas)`; lo inválido queda por debajo de cualquier válido.
+- Selección por torneo, cruzamiento uniforme, siete mutaciones, reparación y elitismo.
+- Terminación por 20 generaciones o 3 sin mejora, configurable en `config.py`.
+- Historial de mejor aptitud por generación y reproducibilidad por semilla.
+- Máscara de holgura vectorizada y generación de filas anclada al mostrador.
+
 Las dimensiones y coordenadas siguen siendo aproximadas y configurables.
 
 ## Instalación
