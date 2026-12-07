@@ -66,7 +66,7 @@ No incluirá:
 
 - Cafetería: 10 × 9 m.
 - Resolución: 10 × 10 cm por celda.
-- Matriz inicial: 100 × 90 celdas.
+- Matriz inicial: 90 × 100 celdas (90 de ancho por 100 de largo).
 - Total: 9,000 celdas.
 
 Las dimensiones se convertirán mediante redondeo hacia arriba:
