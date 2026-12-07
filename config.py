@@ -53,8 +53,8 @@ class RectConfig:
 # ubica en la esquina superior izquierda del área rectangular de la cafetería.
 FIXED_OBSTACLES = (
     RectConfig("cocina", "kitchen", 0, 840, 760, 160),
-    RectConfig("banos", "bathroom", 756, 800, 144, 200),
-    RectConfig("platos_sucios", "dirty_dishes", 834, 745, 66, 40),
+    RectConfig("banos", "bathroom", 750, 800, 150, 200),
+    RectConfig("platos_sucios", "dirty_dishes", 830, 745, 70, 40),
     RectConfig("mostrador", "counter", 378, 810, 144, 60),
     RectConfig("entrega", "delivery", 629, 820, 72, 40),
     RectConfig("pilar_1", "pillar", 120, 190, 30, 30),
@@ -67,8 +67,6 @@ FIXED_OBSTACLES = (
     RectConfig("pilar_8", "pillar", 768, 400, 30, 30),
 )
 
-# Las puertas son aberturas de referencia; sus áreas de seguridad se orientan
-# hacia el interior de la cafetería.
 DOORS = (
     RectConfig("puerta_exterior_izquierda", "external_diners", 0, 530, 10, 80),
     RectConfig("puerta_exterior_derecha", "external_diners", 890, 530, 10, 80),
