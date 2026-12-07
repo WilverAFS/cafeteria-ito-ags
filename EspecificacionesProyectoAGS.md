@@ -317,6 +317,8 @@ Se conservará una cantidad configurable de los mejores individuos.
 
 El proceso finalizará al alcanzar el máximo de generaciones o el límite de generaciones consecutivas sin mejora.
 
+Ambos valores los podrá definir manualmente el usuario. Por defecto se usarán 20 generaciones totales y un límite de 3 generaciones consecutivas sin mejora, para cuidar que el tiempo de procesamiento no sea muy grande. Posteriormente se podrán probar cantidades mayores para mejorar la precisión de la respuesta.
+
 ---
 
 ## 17\. Parámetros iniciales
@@ -341,6 +343,9 @@ QUEUE_BLOCK_SIDE_CM = 100
 QUEUE_BLOCK_COUNT = 4
 
 MAX_TABLE_GENES = 100
+
+MAX_GENERATIONS = 20
+STAGNATION_LIMIT = 3
 ```
 
 Todos estos valores serán modificables.

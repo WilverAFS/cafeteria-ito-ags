@@ -1,4 +1,4 @@
-"""Modelo de un obstáculo fijo."""
+"""Modelo de un obstáculo fijo del plano."""
 
 from dataclasses import dataclass
 
