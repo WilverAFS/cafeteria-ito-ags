@@ -1,0 +1,1 @@
+"""Visualización futura mediante Matplotlib."""
