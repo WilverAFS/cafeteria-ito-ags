@@ -68,6 +68,13 @@ def test_queue_collision_is_rejected() -> None:
     assert any("región" in item for item in validate_queue(valid_queue(), layout, counter))
 
 
+def test_queue_invading_counter_is_rejected() -> None:
+    layout = simple_layout()
+    counter = Rectangle(30, 70, 20, 10)
+    queue = QueueLayout(tuple(Rectangle(30, y, 10, 10) for y in (40, 50, 60, 70)))
+    assert validate_queue(queue, layout, counter) == ["La fila invade el mostrador"]
+
+
 def test_queue_invading_main_aisle_is_rejected() -> None:
     layout = simple_layout()
     counter = Rectangle(30, 60, 20, 10)

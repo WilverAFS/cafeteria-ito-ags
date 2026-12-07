@@ -82,6 +82,8 @@ def validate_queue(
     )
     if any(intersects_any(block, forbidden) for block in queue.blocks):
         violations.append("La fila invade una región no permitida")
+    if any(block.intersects(counter) for block in queue.blocks):
+        violations.append("La fila invade el mostrador")
     if not endpoint_touches_counter(queue, counter):
         violations.append("Un extremo de la fila debe llegar al mostrador")
     if not queue_touches_main_aisle(queue, layout):
