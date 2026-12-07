@@ -8,7 +8,7 @@ La **Etapa 1** implementa:
 
 - Configuración centralizada en centímetros.
 - Conversión conservadora a una cuadrícula de 10 cm.
-- Cafetería aproximada de 10 x 9 m, representada por 100 x 90 celdas.
+- Cafetería aproximada de 10 x 9 m, representada por 90 x 100 celdas (90 de ancho por 100 de largo).
 - Cocina, baños, platos sucios, mostrador, entrega y ocho pilares.
 - Puertas exteriores e interiores con áreas de seguridad.
 - Pasillo principal fijo entre las puertas exteriores y ramal hacia la fila.
