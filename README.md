@@ -4,19 +4,26 @@ Programa en Python para optimizar la distribución de mesas y sillas en la cafet
 
 ## Estado del desarrollo
 
-La **Etapa 1** implementa:
+### Etapa 1
 
-- Configuración centralizada en centímetros.
-- Conversión conservadora a una cuadrícula de 10 cm.
-- Cafetería aproximada de 10 x 9 m, representada por 90 x 100 celdas (90 de ancho por 100 de largo).
-- Cocina, baños, platos sucios, mostrador, entrega y ocho pilares.
-- Puertas exteriores e interiores con áreas de seguridad.
-- Pasillo principal fijo entre las puertas exteriores y ramal hacia la fila.
-- Validación de límites y continuidad de segmentos del pasillo.
-- Visualización preliminar del plano sin mesas.
-- Pruebas automatizadas con pytest.
+- Configuración centralizada y cuadrícula de 10 cm.
+- Plano aproximado de 100 x 90 celdas.
+- Obstáculos, puertas, áreas de seguridad y pasillo principal fijo.
+- Visualización preliminar del plano.
 
-Las coordenadas son aproximadas y pueden modificarse en `config.py` cuando se obtengan mediciones reales.
+### Etapa 2
+
+- Mesas cuadradas configurables de 90 cm por lado.
+- Detección de superposiciones y colisiones con regiones reservadas.
+- Agrupación de mesas únicamente por lados completos.
+- Detección de lados ocupados entre mesas unidas.
+- Generación automática de hasta cuatro sillas por mesa.
+- Sillas físicas de 50 x 50 cm y profundidad funcional de 90 cm.
+- Rechazo de sillas fuera de límites o en conflicto con obstáculos, puertas, pasillo principal, mesas y áreas reservadas.
+- Selección determinista sin superposición entre rectángulos funcionales.
+- Detección de mesas sin sillas utilizables.
+
+Las coordenadas y dimensiones siguen siendo aproximadas y pueden modificarse en `config.py`.
 
 ## Instalación
 
@@ -26,37 +33,24 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-En Windows PowerShell, la activación del entorno es:
+En Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-## Ejecutar pruebas
+## Pruebas
 
 ```bash
-pytest
+pytest -q
 ```
 
-## Generar el plano preliminar
+## Generar el plano base
 
 ```bash
 python main.py --output outputs/plano_etapa_1.png
 ```
 
-Para abrir también una ventana de Matplotlib:
-
-```bash
-python main.py --show
-```
-
-## Estructura relevante
-
-- `config.py`: dimensiones y coordenadas aproximadas.
-- `geometry/layout.py`: construcción y validación del plano.
-- `geometry/grid.py`: matriz de regiones identificables.
-- `models/`: rectángulos, obstáculos, puertas y pasillos.
-- `visualization/plot_layout.py`: plano preliminar.
-- `tests/`: pruebas de la Etapa 1.
+Los módulos `geometry/furniture.py`, `models/table.py` y `models/chair.py` pueden utilizarse para evaluar distribuciones de prueba antes de integrar el AGS.
 
 Consulta `EspecificacionesProyectoAGS.md` para las especificaciones completas.
