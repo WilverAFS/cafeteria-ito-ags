@@ -62,7 +62,13 @@ def test_functional_overlap_discards_later_chair() -> None:
 
 def test_table_without_any_chair_is_marked_useless() -> None:
     table = Table(30, 30)
-    area = Rectangle(20, 20, 29, 29)
-    result = evaluate_furniture(empty_layout(), [table], (area,))
+    reserved = (
+        Rectangle(32, 21, 5, 9),  # norte
+        Rectangle(32, 39, 5, 9),  # sur
+        Rectangle(21, 32, 9, 5),  # oeste
+        Rectangle(39, 32, 9, 5),  # este
+    )
+    result = evaluate_furniture(empty_layout(), [table], reserved)
+    assert result.invalid_tables == set()
     assert result.useless_tables == {0}
     assert result.usable_chair_count == 0
