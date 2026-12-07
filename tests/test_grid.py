@@ -3,7 +3,7 @@ from geometry.layout import build_default_layout
 
 
 def test_grid_shape() -> None:
-    assert Grid().shape == (100, 90)
+    assert Grid().shape == (280, 200)
 
 
 def test_grid_contains_fixed_regions() -> None:

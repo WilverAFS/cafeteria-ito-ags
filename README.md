@@ -4,12 +4,26 @@ Primera versión completa de un programa en Python que busca maximizar las silla
 
 > Las medidas, coordenadas y resultados actuales son aproximados. No sustituyen un levantamiento arquitectónico ni una validación de seguridad. Cuando existan mediciones reales, deben actualizarse en `config.py`.
 
+## Plano actual
+
+- Cafetería de 20 × 28 m; cuadrícula de 200 × 280 celdas (56,000).
+- Cocina de 12 × 6 m y baños de 8 × 6 m, juntos en el muro inferior.
+- Ventana del mostrador de 4 m, centrada en el muro de la cocina frente a la puerta norte.
+- Mesas de 80 × 80 cm; sillas de 50 × 50 cm; pilares de 55 × 30 cm.
+- Puertas exteriores de 150 cm; pasillo principal de 150 cm; pasillos secundarios de 70 cm.
+- 176 configuraciones válidas de fila.
+
+Resultados con los valores por defecto (población 30, 20 generaciones):
+
+- `optimize --seed 7`: 68 sillas utilizables con 19 mesas, en ~22 s.
+- `experiment --runs 5 --seed-start 10`: las 5 soluciones válidas; mejor, 71 sillas con 20 mesas (semilla 14); promedio, 63 sillas.
+
 ## Funcionalidades
 
 - Cuadrícula configurable de 10 cm.
 - Obstáculos, puertas, áreas de seguridad y pasillo principal.
 - Mesas cuadradas y sillas funcionales automáticas.
-- Fila de cuatro bloques conectada al mostrador.
+- Fila de cuatro bloques conectada a la ventana del mostrador.
 - Pasillos secundarios de 70 cm y conectividad mediante BFS.
 - AGS con torneo, cruzamiento uniforme, siete mutaciones, reparación y elitismo.
 - Terminación por generaciones o estancamiento.

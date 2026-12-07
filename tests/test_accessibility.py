@@ -29,8 +29,8 @@ def test_bfs_reaches_connected_cells() -> None:
     mask = np.ones((5, 5), dtype=bool)
     mask[:, 2] = False
     reached = reachable_points(mask, {(0, 0)})
-    assert (1, 4) in reached
-    assert (4, 4) not in reached
+    assert reached[4, 1]
+    assert not reached[4, 4]
 
 
 def test_clearance_rejects_corridor_narrower_than_seven_cells() -> None:

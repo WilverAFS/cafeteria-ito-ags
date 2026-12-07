@@ -9,6 +9,10 @@ class Individual:
     valid: bool = False
     usable_chairs: int = 0
     violations: list[str] = field(default_factory=list)
+    # Última evaluación completa (firma, mobiliario, accesibilidad). La
+    # reparación ya evalúa al individuo; guardarla evita repetir el mismo
+    # cálculo en la evaluación de aptitud cuando nada cambió.
+    _evaluation: tuple | None = field(default=None, repr=False, compare=False)
 
     @property
     def active_tables(self) -> int:

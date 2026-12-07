@@ -4,9 +4,15 @@ from geometry.furniture import evaluate_furniture
 from models.individual import Individual
 
 def evaluate_individual(individual,layout,queue_layout=None):
-    reserved=queue_layout.areas if queue_layout else ()
-    furniture=evaluate_furniture(layout,individual.tables,reserved)
-    accessibility=evaluate_accessibility(layout,individual.tables,furniture,queue_layout)
+    signature = individual.signature()
+    cached = individual._evaluation
+    if cached is not None and cached[0] == signature:
+        _, furniture, accessibility = cached
+    else:
+        reserved=queue_layout.areas if queue_layout else ()
+        furniture=evaluate_furniture(layout,individual.tables,reserved)
+        accessibility=evaluate_accessibility(layout,individual.tables,furniture,queue_layout)
+        individual._evaluation = (signature, furniture, accessibility)
     violations=[*furniture.violations,*accessibility.violations]
     # Solo se cuentan sillas geométricamente válidas y accesibles.
     individual.usable_chairs=len(accessibility.accessible_chairs)

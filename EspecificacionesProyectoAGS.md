@@ -64,10 +64,10 @@ No incluirá:
 
 ### 5.1 Dimensiones iniciales
 
-- Cafetería: 10 × 9 m.
+- Cafetería: 28 × 20 m.
 - Resolución: 10 × 10 cm por celda.
-- Matriz inicial: 90 × 100 celdas (90 de ancho por 100 de largo).
-- Total: 9,000 celdas.
+- Matriz inicial: 200 × 280 celdas (200 de ancho por 280 de largo).
+- Total: 56,000 celdas.
 
 Las dimensiones se convertirán mediante redondeo hacia arriba:
 
@@ -94,19 +94,21 @@ Se definirán al inicio del programa:
 
 Se consideran obstáculos inamovibles:
 
-- Cocina.
-- Baños.
+- Cocina (12 × 6 m).
+- Baños (8 × 6 m).
 - Área de platos sucios.
-- Mostrador.
+- Ventana del mostrador.
 - Área de entrega.
 - Ocho pilares.
 - Puertas exteriores e interiores.
 - Rectángulos de seguridad frente a puertas.
 - Límites de la cafetería.
 
-Los pilares miden aproximadamente 25 × 30 cm y se representarán conservadoramente como regiones de 30 × 30 cm en la cuadrícula.
+La cocina y los baños ocupan juntos el muro inferior de la cafetería y suman sus 20 m de ancho. El mostrador no es un bloque: está integrado con la cocina y se representa como una ventana de 4 m de ancho en el muro norte de la cocina, centrada frente a la puerta norte. La fila debe llegar a esa ventana y el frente debe quedar libre para poder acceder.
 
-Las puertas exteriores tendrán un área libre de 2 × 2 m. Las puertas interiores tendrán un área libre de 1.5 × 1.5 m. No se simulará el arco de apertura; se utilizará un rectángulo de seguridad.
+Los pilares miden aproximadamente 55 × 30 cm y se representarán como regiones de 6 × 3 celdas en la cuadrícula (el ancho de 55 cm se redondea a 60 cm por la conversión a celdas de 10 cm).
+
+Las puertas exteriores tendrán un ancho de 150 cm y un área libre de 2 × 2 m. Las puertas interiores conservan su ancho de 60 cm y tendrán un área libre de 1.5 × 1.5 m. No se simulará el arco de apertura; se utilizará un rectángulo de seguridad.
 
 Las puertas exteriores y la puerta del baño serán de uso de los comensales. Las puertas interiores asociadas con cocina y zonas de trabajo se considerarán inicialmente de uso del personal.
 
@@ -116,19 +118,20 @@ Las puertas exteriores y la puerta del baño serán de uso de los comensales. La
 
 El pasillo principal será una región fija y predefinida a partir del plano actualizado. Su recorrido aproximado irá de una puerta exterior a la puerta exterior ubicada en el extremo opuesto del comedor.
 
-El corredor contará con una conexión o ramificación hacia la fila de comensales, el mostrador y el área de entrega.
+El corredor contará con una conexión o ramificación hacia la fila de comensales, la ventana del mostrador y el área de entrega.
 
 ### 7.1 Reglas del pasillo principal
 
-- Tendrá un ancho mínimo configurable de 2 m, equivalente inicialmente a 20 celdas.
+- Tendrá un ancho mínimo configurable de 1.5 m, equivalente inicialmente a 15 celdas.
 - Sus segmentos formarán un corredor continuo de puerta exterior a puerta exterior.
 - La conexión hacia la fila deberá permanecer unida al corredor principal.
 - No podrá ser ocupado por mesas, sillas, rectángulos funcionales ni bloques de la fila.
 - Deberá conservarse transitable después de colocar el mobiliario.
 - Su posición y sus segmentos rectangulares se almacenarán en la configuración.
 - El AGS no diseñará ni moverá el pasillo principal en la primera versión.
+- Su borde sur se conserva en el 67% del largo de la cafetería, para que la fila de cuatro bloques alcance desde la ventana del mostrador hasta el pasillo.
 
-El ancho mostrado gráficamente en el plano es ilustrativo. En el programa se aplicará el valor configurado de 2 m.
+El ancho mostrado gráficamente en el plano es ilustrativo. En el programa se aplicará el valor configurado de 1.5 m.
 
 ---
 
@@ -154,7 +157,7 @@ Se comprobará:
 ## 9\. Modelo de mesas
 
 - Todas las mesas serán cuadradas e iguales.
-- Lado inicial: 90 cm.
+- Lado inicial: 80 cm.
 - La dimensión será configurable.
 - No se almacenará orientación, pues no cambia la geometría.
 - Cada mesa se representará mediante `(x, y, activa)`.
@@ -204,7 +207,7 @@ Reglas:
 - Se admitirán formas rectas, en L o trayectorias con dos giros.
 - No se admitirá la configuración cuadrada de 2 × 2 bloques.
 - Dos bloques tendrán un solo vecino y los bloques internos tendrán como máximo dos vecinos.
-- Uno de los extremos deberá llegar al mostrador.
+- Uno de los extremos deberá llegar a la ventana del mostrador.
 - La fila deberá conectarse con el pasillo principal.
 - No podrá intersectar obstáculos, mesas, sillas, puertas o pasillos reservados.
 
@@ -239,7 +242,7 @@ Un individuo será inválido si:
 7. Una silla invade un obstáculo o región incompatible.
 8. Un rectángulo funcional se superpone con otro.
 9. Una mesa activa no conserva ninguna silla utilizable.
-10. La fila está fragmentada o no llega al mostrador.
+10. La fila está fragmentada o no llega a la ventana del mostrador.
 11. Se bloquea el pasillo principal.
 12. Se pierde la conexión entre una silla utilizable, un pasillo secundario y el principal.
 13. No existe continuidad entre las dos puertas exteriores.
@@ -286,6 +289,8 @@ La reparación podrá:
 - Reubicar mesas cuando exista una posición válida.
 - Retirar mesas que interrumpan la conectividad.
 
+La última evaluación de la reparación se guarda junto al individuo (por su firma) para no repetir el mismo cálculo al evaluar su aptitud.
+
 ---
 
 ## 16\. Operadores del AGS
@@ -324,16 +329,16 @@ Ambos valores los podrá definir manualmente el usuario. Por defecto se usarán 
 ## 17\. Parámetros iniciales
 
 ```Python
-CAFETERIA_LENGTH_CM = 1000
-CAFETERIA_WIDTH_CM = 900
+CAFETERIA_LENGTH_CM = 2800
+CAFETERIA_WIDTH_CM = 2000
 CELL_SIZE_CM = 10
 
-TABLE_SIDE_CM = 90
+TABLE_SIDE_CM = 80
 CHAIR_WIDTH_CM = 50
 CHAIR_DEPTH_CM = 50
 CHAIR_FUNCTIONAL_DEPTH_CM = 90
 
-MAIN_AISLE_WIDTH_CM = 200
+MAIN_AISLE_WIDTH_CM = 150
 SECONDARY_AISLE_WIDTH_CM = 70
 
 EXTERNAL_DOOR_CLEARANCE_CM = 200
