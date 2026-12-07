@@ -6,24 +6,25 @@ Programa en Python para optimizar la distribución de mesas y sillas en la cafet
 
 ### Etapa 1
 
-- Configuración centralizada y cuadrícula de 10 cm.
-- Plano aproximado de 90 x 100 celdas (90 de ancho por 100 de largo).
-- Obstáculos, puertas, áreas de seguridad y pasillo principal fijo.
-- Visualización preliminar del plano.
+Configuración, cuadrícula, obstáculos, puertas, áreas de seguridad, pasillo principal fijo y visualización preliminar.
 
 ### Etapa 2
 
-- Mesas cuadradas configurables de 90 cm por lado.
-- Detección de superposiciones y colisiones con regiones reservadas.
-- Agrupación de mesas únicamente por lados completos.
-- Detección de lados ocupados entre mesas unidas.
-- Generación automática de hasta cuatro sillas por mesa.
-- Sillas físicas de 50 x 50 cm y profundidad funcional de 90 cm.
-- Rechazo de sillas fuera de límites o en conflicto con obstáculos, puertas, pasillo principal, mesas y áreas reservadas.
-- Selección determinista sin superposición entre rectángulos funcionales.
-- Detección de mesas sin sillas utilizables.
+Mesas cuadradas, agrupaciones por lados completos, sillas automáticas, rectángulos funcionales y validación de colisiones.
 
-Las coordenadas y dimensiones siguen siendo aproximadas y pueden modificarse en `config.py`.
+### Etapa 3
+
+- Generación de trayectorias de fila con cuatro bloques de 1 x 1 m.
+- Rechazo de ciclos cuadrados, bifurcaciones y bloques desconectados.
+- Validación de que un extremo llegue al mostrador.
+- Validación de conexión con el pasillo principal.
+- Máscara de espacio físicamente transitable.
+- Validación conservadora de pasillos secundarios de 70 cm mediante máscara de holgura.
+- Búsqueda en anchura para conectar accesos de sillas con el pasillo principal.
+- Detección de interrupciones del pasillo principal entre puertas exteriores.
+- Infracciones explícitas para sillas sin acceso secundario.
+
+Las dimensiones y coordenadas siguen siendo aproximadas y configurables.
 
 ## Instalación
 
@@ -45,12 +46,10 @@ En Windows PowerShell:
 pytest -q
 ```
 
-## Generar el plano base
+## Plano base
 
 ```bash
 python main.py --output outputs/plano_etapa_1.png
 ```
-
-Los módulos `geometry/furniture.py`, `models/table.py` y `models/chair.py` pueden utilizarse para evaluar distribuciones de prueba antes de integrar el AGS.
 
 Consulta `EspecificacionesProyectoAGS.md` para las especificaciones completas.
